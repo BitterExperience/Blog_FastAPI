@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field
 from typing import Annotated
-
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 class User(BaseModel):
     username: Annotated[str, Field(min_length=3, max_length=32)]
@@ -10,7 +10,7 @@ class User(BaseModel):
 
 
 class UserRead(BaseModel):
-
+    ...
 
 
 
